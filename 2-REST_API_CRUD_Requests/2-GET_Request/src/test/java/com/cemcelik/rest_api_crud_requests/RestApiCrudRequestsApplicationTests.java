@@ -1,10 +1,10 @@
-package com.cemcelik.__GetWithRestApi;
+package com.cemcelik.rest_api_crud_requests;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ApplicationTests {
+class RestApiCrudRequestsApplicationTests {
 
 	@Test
 	void contextLoads() {
