@@ -22,4 +22,8 @@ public class StudentService {
     return studentRepository.findById(id);
   }
 
+  public List<Student> getStudentsByNameAndSurname(String name, String surname) {
+    return studentRepository.findByNameAndSurname(name, surname);
+  }
+
 }

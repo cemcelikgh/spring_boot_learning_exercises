@@ -5,18 +5,19 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.cemcelik.rest_api_crud_requests.model.Student;
 import com.cemcelik.rest_api_crud_requests.service.StudentService;
 
-@RestController 
+@RestController
 public class StudentController {
 
-  @Autowired 
+  @Autowired
   private StudentService studentService;
 
-  @GetMapping("/students") 
+  @GetMapping("/students")
   public List<Student> getAllStudents() {
     return studentService.getAllStudents();
   }
@@ -24,6 +25,19 @@ public class StudentController {
   @GetMapping("/students/{id}")
   public Student getStudentById(@PathVariable Long id) {
     return studentService.getStudentByid(id);
+  }
+
+  @GetMapping("/students/student")
+  public List<Student> getStudentByNamaAndSurname(
+    @RequestParam(required = false) String name,
+    @RequestParam(required = false) String surname) {
+
+    if (name == null && surname == null) {
+      return null;
+    }
+
+    return studentService.getStudentsByNameAndSurname(name, surname);
+
   }
 
 }

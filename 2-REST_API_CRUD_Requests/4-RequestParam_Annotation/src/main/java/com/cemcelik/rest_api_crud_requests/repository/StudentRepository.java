@@ -1,5 +1,6 @@
 package com.cemcelik.rest_api_crud_requests.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +31,28 @@ public class StudentRepository {
     }
 
     return null;
+
+  }
+
+  public List<Student> findByNameAndSurname(String name, String surname) {
+
+    List<Student> filteredStudents = new ArrayList<>();
+
+    for (Student student : students) {
+
+      if (name != null && !student.getName().equalsIgnoreCase(name)) {
+        continue;
+      }
+
+      if (surname != null && !student.getSurname().equalsIgnoreCase(surname)) {
+        continue;
+      }
+
+      filteredStudents.add(student);
+
+    }
+
+    return filteredStudents;
 
   }
 
