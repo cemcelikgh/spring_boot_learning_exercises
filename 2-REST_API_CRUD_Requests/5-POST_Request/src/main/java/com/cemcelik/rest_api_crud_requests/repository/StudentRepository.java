@@ -56,4 +56,9 @@ public class StudentRepository {
 
   }
 
+  public Student save(Student student) {
+    students.add(student);
+    return student;
+  }
+
 }

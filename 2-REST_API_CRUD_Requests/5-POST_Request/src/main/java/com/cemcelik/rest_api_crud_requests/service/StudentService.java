@@ -26,4 +26,8 @@ public class StudentService {
     return studentRepository.findByNameAndSurname(name, surname);
   }
 
+  public Student addStudent(Student student) {
+    return studentRepository.save(student);
+  }
+
 }
