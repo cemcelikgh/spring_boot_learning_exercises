@@ -81,4 +81,22 @@ public class StudentRepository {
 
   }
 
+  public boolean deleteById(Long id) {
+
+    for (Student student : students) {
+
+      if (student.getId().equals(id)) {
+
+        students.remove(student);
+
+        return true;
+
+      }
+
+    }
+
+    return false;
+
+  }
+
 }

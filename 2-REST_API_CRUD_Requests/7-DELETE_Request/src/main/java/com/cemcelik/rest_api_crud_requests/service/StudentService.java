@@ -34,4 +34,8 @@ public class StudentService {
     return studentRepository.update(student);
   }
 
+  public boolean deleteStudentById(Long id) {
+    return studentRepository.deleteById(id);
+  }
+
 }
