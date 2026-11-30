@@ -61,4 +61,24 @@ public class StudentRepository {
     return student;
   }
 
+  public Student update(Student updatedStudent) {
+
+    for (Student student : students) {
+
+      if (student.getId().equals(updatedStudent.getId())) {
+
+        student.setName(updatedStudent.getName());
+        student.setSurname(updatedStudent.getSurname());
+        student.setAge(updatedStudent.getAge());
+
+        return student;
+
+      }
+
+    }
+
+    return null;
+
+  }
+
 }
