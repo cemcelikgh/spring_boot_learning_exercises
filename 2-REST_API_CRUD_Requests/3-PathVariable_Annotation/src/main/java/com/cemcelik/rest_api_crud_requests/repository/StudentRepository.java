@@ -17,4 +17,20 @@ public class StudentRepository {
     return students;
   }
 
+  public Student findById(Long id) {
+
+    if (id == null) {
+      return null;
+    }
+
+    for (Student student : students) {
+      if (student.getId().equals(id)) {
+        return student;
+      }
+    }
+
+    return null;
+
+  }
+
 }

@@ -18,4 +18,8 @@ public class StudentService {
     return  studentRepository.findAll();
   }
 
+  public Student getStudentByid(Long id) {
+    return studentRepository.findById(id);
+  }
+
 }
