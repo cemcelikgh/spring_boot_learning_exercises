@@ -1,5 +1,7 @@
 package com.cemcelik.spring_data_jpa.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.cemcelik.spring_data_jpa.entity.Student;
@@ -16,6 +18,10 @@ public class StudentService {
 
   public Student saveStudent(Student student) {
     return studentRepository.save(student);
+  }
+
+  public List<Student> getAllStudents() {
+    return studentRepository.findAll();
   }
 
 }
