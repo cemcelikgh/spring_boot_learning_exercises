@@ -3,6 +3,7 @@ package com.cemcelik.spring_data_jpa.controller;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -36,6 +37,11 @@ public class StudentController {
   @GetMapping("/{id}") 
   public Optional<Student> getStudentById(@PathVariable Long id) {
     return studentService.getStudentById(id);
+  }
+
+  @DeleteMapping("/{id}") 
+  public void deleteStudentById(@PathVariable  Long id) {
+    studentService.deleteStudentById(id);
   }
 
 }

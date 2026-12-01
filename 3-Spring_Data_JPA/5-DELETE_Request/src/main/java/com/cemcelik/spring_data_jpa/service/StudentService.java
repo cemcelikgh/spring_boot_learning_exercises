@@ -29,4 +29,10 @@ public class StudentService {
     return studentRepository.findById(id);
   }
 
+  public void deleteStudentById(Long id) {
+    if (studentRepository.existsById(id)) {
+      studentRepository.deleteById(id);
+    }
+  }
+
 }
