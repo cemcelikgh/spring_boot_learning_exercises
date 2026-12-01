@@ -1,6 +1,7 @@
 package com.cemcelik.spring_data_jpa.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -22,6 +23,10 @@ public class StudentService {
 
   public List<Student> getAllStudents() {
     return studentRepository.findAll();
+  }
+
+  public Optional<Student> getStudentById(Long id) {
+    return studentRepository.findById(id);
   }
 
 }
