@@ -35,4 +35,12 @@ public class StudentService {
     }
   }
 
+  public Student updateStudentById(Long id, Student updatedStudent) {
+    if (studentRepository.existsById(id)) {
+      updatedStudent.setId(id);
+      return studentRepository.save(updatedStudent);
+    }
+    return null;
+  }
+
 }
