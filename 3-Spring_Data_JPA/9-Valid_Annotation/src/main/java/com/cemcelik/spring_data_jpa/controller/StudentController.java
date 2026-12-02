@@ -17,6 +17,8 @@ import com.cemcelik.spring_data_jpa.dto.StudentDto;
 import com.cemcelik.spring_data_jpa.dto.StudentInsertUpdateDto;
 import com.cemcelik.spring_data_jpa.service.StudentService;
 
+import jakarta.validation.Valid;
+
 @RequestMapping("/students") 
 @RestController 
 public class StudentController {
@@ -28,7 +30,7 @@ public class StudentController {
   }
 
   @PostMapping 
-  public StudentDto saveStudent(@RequestBody StudentInsertUpdateDto dto) {
+  public StudentDto saveStudent(@Valid @RequestBody StudentInsertUpdateDto dto) {
     return studentService.saveStudent(dto);
   }
 
@@ -48,7 +50,7 @@ public class StudentController {
   }
 
   @PutMapping("/{id}") 
-  public StudentDto updateStudentById(@PathVariable Long id, @RequestBody StudentInsertUpdateDto dto) {
+  public StudentDto updateStudentById(@PathVariable Long id, @Valid @RequestBody StudentInsertUpdateDto dto) {
     return studentService.updateStudentById(id, dto);
   }
 
