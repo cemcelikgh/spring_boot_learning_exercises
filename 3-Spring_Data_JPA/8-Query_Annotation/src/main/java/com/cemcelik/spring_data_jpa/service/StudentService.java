@@ -97,4 +97,17 @@ public class StudentService {
 
   }
 
+  public List<StudentDto> findStudentByName(String name) {
+
+    List<Student> students = studentRepository.findByName(name);
+    List<StudentDto> studentDtos = new ArrayList<>();
+
+    for (Student student : students) {
+      studentDtos.add(studentMapper.toDto(student));
+    }
+
+    return studentDtos;
+
+  }
+
 }

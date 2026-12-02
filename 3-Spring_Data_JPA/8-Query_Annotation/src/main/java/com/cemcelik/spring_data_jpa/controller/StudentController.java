@@ -10,11 +10,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.cemcelik.spring_data_jpa.dto.StudentDto;
 import com.cemcelik.spring_data_jpa.dto.StudentInsertUpdateDto;
-import com.cemcelik.spring_data_jpa.entity.Student;
 import com.cemcelik.spring_data_jpa.service.StudentService;
 
 @RequestMapping("/students") 
@@ -50,6 +50,11 @@ public class StudentController {
   @PutMapping("/{id}") 
   public StudentDto updateStudentById(@PathVariable Long id, @RequestBody StudentInsertUpdateDto dto) {
     return studentService.updateStudentById(id, dto);
+  }
+
+  @GetMapping("/search") 
+  public List<StudentDto> findStudentByName(@RequestParam  String name) {
+    return studentService.findStudentByName(name);
   }
 
 }
