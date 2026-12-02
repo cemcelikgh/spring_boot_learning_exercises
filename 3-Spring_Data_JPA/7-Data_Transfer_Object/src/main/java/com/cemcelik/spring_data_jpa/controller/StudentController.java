@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.cemcelik.spring_data_jpa.dto.StudentDto;
+import com.cemcelik.spring_data_jpa.dto.StudentInsertUpdateDto;
 import com.cemcelik.spring_data_jpa.entity.Student;
 import com.cemcelik.spring_data_jpa.service.StudentService;
 
@@ -26,17 +28,17 @@ public class StudentController {
   }
 
   @PostMapping 
-  public Student saveStudent(@RequestBody Student student) {
-    return studentService.saveStudent(student);
+  public StudentDto saveStudent(@RequestBody StudentInsertUpdateDto dto) {
+    return studentService.saveStudent(dto);
   }
 
   @GetMapping 
-  public List<Student> getAllStudents() {
+  public List<StudentDto> getAllStudents() {
     return studentService.getAllStudents();
   }
 
   @GetMapping("/{id}") 
-  public Optional<Student> getStudentById(@PathVariable Long id) {
+  public Optional<StudentDto> getStudentById(@PathVariable Long id) {
     return studentService.getStudentById(id);
   }
 
@@ -46,8 +48,8 @@ public class StudentController {
   }
 
   @PutMapping("/{id}") 
-  public Student updateStudentById(@PathVariable Long id, @RequestBody Student student) {
-    return studentService.updateStudentById(id, student);
+  public StudentDto updateStudentById(@PathVariable Long id, @RequestBody StudentInsertUpdateDto dto) {
+    return studentService.updateStudentById(id, dto);
   }
 
 }
