@@ -7,15 +7,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.cemcelik.relations.dto.AddressResponseDto;
-import com.cemcelik.relations.service.impl.AddressServiceImpl;
+import com.cemcelik.relations.service.AddressService;
 
 @RestController 
 @RequestMapping("/addresses") 
 public class AddressController {
 
-  private final AddressServiceImpl addressService;
+  private final AddressService addressService;
 
-  public AddressController(AddressServiceImpl addressService) {
+  public AddressController(AddressService addressService) {
     this.addressService = addressService;
   }
 

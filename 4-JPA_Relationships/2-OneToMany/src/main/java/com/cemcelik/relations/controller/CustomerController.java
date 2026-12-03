@@ -7,15 +7,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.cemcelik.relations.dto.CustomerResponseDto;
-import com.cemcelik.relations.service.impl.CustomerServiceImpl;
+import com.cemcelik.relations.service.CustomerService;
 
 @RestController 
 @RequestMapping("/customers") 
-public class CustopmerController {
+public class CustomerController {
 
-  private final CustomerServiceImpl customerService;
+  private final CustomerService customerService;
 
-  public CustopmerController(CustomerServiceImpl customerService) {
+  public CustomerController(CustomerService customerService) {
     this.customerService = customerService;
   }
 
