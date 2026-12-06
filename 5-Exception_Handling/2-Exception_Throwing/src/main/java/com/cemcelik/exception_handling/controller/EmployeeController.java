@@ -20,9 +20,7 @@ public class EmployeeController {
   @GetMapping("/employees/{id}") 
   public ResponseEntity<EmployeeResponseDto> findEmployeeById(@PathVariable Long id) {
     EmployeeResponseDto employeeResponseDto = employeeService.findEmployeeById(id);
-    if (employeeResponseDto == null) {
-      return ResponseEntity.notFound().build();
-    }
     return ResponseEntity.ok(employeeResponseDto);
   }
+
 }
