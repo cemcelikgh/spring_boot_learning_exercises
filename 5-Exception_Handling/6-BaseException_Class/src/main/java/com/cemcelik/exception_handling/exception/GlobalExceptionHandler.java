@@ -11,13 +11,17 @@ import com.cemcelik.exception_handling.dto.ErrorResponseDto;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-  @ExceptionHandler(EmployeeNotFoundException.class)
-  public ResponseEntity<ErrorResponseDto> handleEmployeeNotFoundException(EmployeeNotFoundException exception) {
+  @ExceptionHandler(BaseException.class)
+  public ResponseEntity<ErrorResponseDto> handleBaseException(BaseException exception) {
     ErrorCode errorCode = exception.getErrorCode();
-    ErrorResponseDto errorResponseDto = new ErrorResponseDto(errorCode.getHttpStatus().value(), errorCode.getMessage(), LocalDateTime.now());
+    ErrorResponseDto errorResponseDto = new ErrorResponseDto(
+      errorCode.getHttpStatus().value(),
+      errorCode.getMessage(),
+      LocalDateTime.now()
+    );
     return ResponseEntity
-            .status(errorCode.getHttpStatus())
-            .body(errorResponseDto);
+      .status(errorCode.getHttpStatus())
+      .body(errorResponseDto);
   }
 
 }
