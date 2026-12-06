@@ -9,6 +9,7 @@ import com.cemcelik.exception_handling.dto.EmployeeResponseDto;
 import com.cemcelik.exception_handling.entity.Department;
 import com.cemcelik.exception_handling.entity.Employee;
 import com.cemcelik.exception_handling.exception.EmployeeNotFoundException;
+import com.cemcelik.exception_handling.exception.ErrorCode;
 import com.cemcelik.exception_handling.repository.EmployeeRepository;
 import com.cemcelik.exception_handling.service.EmployeeService;
 
@@ -25,7 +26,7 @@ public class EmployeeServiceImpl implements EmployeeService {
   @Transactional(readOnly = true) 
   public EmployeeResponseDto findEmployeeById(Long id) {
     Employee employee = employeeRepository.findById(id)
-      .orElseThrow(() -> new EmployeeNotFoundException(id + " numaralı çalışan bulunamadı."));
+      .orElseThrow(() -> new EmployeeNotFoundException(ErrorCode.EMPLOYEE_NOT_FOUND));
     EmployeeResponseDto employeeResponseDto = new EmployeeResponseDto();
     BeanUtils.copyProperties(employee, employeeResponseDto);
     Department department = employee.getDepartment();

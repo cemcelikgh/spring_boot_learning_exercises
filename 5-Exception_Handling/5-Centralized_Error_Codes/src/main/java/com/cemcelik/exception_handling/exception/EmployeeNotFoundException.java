@@ -2,8 +2,15 @@ package com.cemcelik.exception_handling.exception;
 
 public class EmployeeNotFoundException extends RuntimeException {
 
-  public EmployeeNotFoundException(String message) {
-    super(message);
+  private final ErrorCode errorCode;
+
+  public EmployeeNotFoundException(ErrorCode errorCode) {
+    super(errorCode.getMessage());
+    this.errorCode = errorCode;
+  }
+
+  public ErrorCode getErrorCode() {
+    return this.errorCode;
   }
 
 }
