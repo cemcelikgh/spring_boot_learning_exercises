@@ -25,7 +25,7 @@ public class EmployeeServiceImpl implements EmployeeService {
   @Transactional(readOnly = true) 
   public EmployeeResponseDto findEmployeeById(Long id) {
     Employee employee = employeeRepository.findById(id)
-      .orElseThrow(() -> new EmployeeNotFoundException(id + "ID'li çalışan bulunamadı."));
+      .orElseThrow(() -> new EmployeeNotFoundException(id + " numaralı çalışan bulunamadı."));
     EmployeeResponseDto employeeResponseDto = new EmployeeResponseDto();
     BeanUtils.copyProperties(employee, employeeResponseDto);
     Department department = employee.getDepartment();
