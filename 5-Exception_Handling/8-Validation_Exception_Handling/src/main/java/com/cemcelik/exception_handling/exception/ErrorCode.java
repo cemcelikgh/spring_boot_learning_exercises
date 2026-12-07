@@ -8,8 +8,9 @@ import lombok.Getter;
 public enum ErrorCode {
 
   EMPLOYEE_NOT_FOUND(HttpStatus.NOT_FOUND, "Çalışan bulunamadı."),
-  INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Geçersiz sorgu istendi."),
-  INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Sunucuda problem var.");
+  DEPARTMENT_NOT_FOUND(HttpStatus.NOT_FOUND, "Departman bulunamadı."),
+  INVALID_REQUEST(HttpStatus.BAD_REQUEST, "Geçersiz sorgu yapıldı."),
+  INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Dâhilî sunucu problemi var.");
 
   private final HttpStatus httpStatus;
   private final String message;
