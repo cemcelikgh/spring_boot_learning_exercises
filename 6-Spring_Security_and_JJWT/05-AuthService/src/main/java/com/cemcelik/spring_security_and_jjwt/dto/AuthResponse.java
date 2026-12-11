@@ -1,4 +1,4 @@
-package com.cemcelik.dto;
+package com.cemcelik.spring_security_and_jjwt.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,12 +9,8 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class DtoDepartment {
+public class AuthResponse {
 
-	private Long id;
-
-	private String location;
-
-	private String lastName;
+  private String token;
 
 }
