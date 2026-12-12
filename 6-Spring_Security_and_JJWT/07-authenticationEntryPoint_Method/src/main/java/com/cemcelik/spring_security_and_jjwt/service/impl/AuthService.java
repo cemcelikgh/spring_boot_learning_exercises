@@ -10,6 +10,7 @@ import com.cemcelik.spring_security_and_jjwt.dto.AuthResponse;
 import com.cemcelik.spring_security_and_jjwt.dto.LoginRequest;
 import com.cemcelik.spring_security_and_jjwt.dto.RegisterRequest;
 import com.cemcelik.spring_security_and_jjwt.entity.User;
+import com.cemcelik.spring_security_and_jjwt.enums.Role;
 import com.cemcelik.spring_security_and_jjwt.repository.UserRepository;
 import com.cemcelik.spring_security_and_jjwt.service.JwtService;
 
@@ -33,6 +34,8 @@ public class AuthService {
     user.setUsername(request.getUsername());
     // Şifreyi hash'leyerek kaydet
     user.setPassword(passwordEncoder.encode(request.getPassword()));
+    // Kullanıcı rolünü ver
+    user.setRole(Role.ROLE_USER);
     userRepository.save(user);
     // Kayıt sonrası JWT üret
     String token = jwtService.generateToken(user);

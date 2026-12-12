@@ -37,31 +37,40 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
       return;
     }
     final String jwt = authHeader.substring(7);
-    final String username;
     try {
-      username = jwtService.extractUsername(jwt);
-    } catch (JwtException | IllegalArgumentException e) {
-      filterChain.doFilter(request, response);
-      return;
-    }
-    if (username != null &&
-        SecurityContextHolder.getContext().getAuthentication() == null) {
-      try {
-        UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-        if (jwtService.isTokenValid(jwt, userDetails)) {
-          UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
-              userDetails,
-              null,
-              userDetails.getAuthorities());
-          authentication.setDetails(
-              new WebAuthenticationDetailsSource()
-                  .buildDetails(request));
-          SecurityContextHolder.getContext()
-              .setAuthentication(authentication);
-        }
-      } catch (UsernameNotFoundException e) {
-        // Kullanıcı bulunamazsa authenticate etmiyoruz.
+      String username = jwtService.extractUsername(jwt);
+      if (username == null) {
+        response.sendError(
+            HttpServletResponse.SC_UNAUTHORIZED,
+            "Geçersiz JWT.");
+        return;
       }
+      if (SecurityContextHolder.getContext().getAuthentication() == null) {
+        UserDetails userDetails = userDetailsService.loadUserByUsername(username);
+        if (!jwtService.isTokenValid(jwt, userDetails)) {
+          response.sendError(
+              HttpServletResponse.SC_UNAUTHORIZED,
+              "Geçersiz veya süresi dolmuş JWT.");
+          return;
+        }
+        UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
+            userDetails,
+            null,
+            userDetails.getAuthorities());
+            System.out.println("Username: " + authentication.getName());
+System.out.println("Authenticated: " + authentication.isAuthenticated());
+System.out.println("Authorities: " + authentication.getAuthorities());
+        authentication.setDetails(
+            new WebAuthenticationDetailsSource()
+                .buildDetails(request));
+        SecurityContextHolder.getContext()
+            .setAuthentication(authentication);
+      }
+    } catch (JwtException | IllegalArgumentException | UsernameNotFoundException e) {
+      response.sendError(
+          HttpServletResponse.SC_UNAUTHORIZED,
+          "Geçersiz veya süresi dolmuş JWT.");
+      return;
     }
     filterChain.doFilter(request, response);
   }
