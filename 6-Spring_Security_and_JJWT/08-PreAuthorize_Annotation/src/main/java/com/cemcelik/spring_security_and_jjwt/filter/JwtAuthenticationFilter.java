@@ -57,9 +57,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             userDetails,
             null,
             userDetails.getAuthorities());
-            System.out.println("Username: " + authentication.getName());
-System.out.println("Authenticated: " + authentication.isAuthenticated());
-System.out.println("Authorities: " + authentication.getAuthorities());
         authentication.setDetails(
             new WebAuthenticationDetailsSource()
                 .buildDetails(request));
