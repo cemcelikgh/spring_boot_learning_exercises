@@ -1,4 +1,4 @@
-package com.cemcelik.spring_security_and_jjwt.service.impl;
+package com.cemcelik.spring_security_and_jjwt.service;
 
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -12,7 +12,6 @@ import com.cemcelik.spring_security_and_jjwt.dto.RegisterRequest;
 import com.cemcelik.spring_security_and_jjwt.entity.User;
 import com.cemcelik.spring_security_and_jjwt.enums.Role;
 import com.cemcelik.spring_security_and_jjwt.repository.UserRepository;
-import com.cemcelik.spring_security_and_jjwt.service.JwtService;
 
 import lombok.RequiredArgsConstructor;
 

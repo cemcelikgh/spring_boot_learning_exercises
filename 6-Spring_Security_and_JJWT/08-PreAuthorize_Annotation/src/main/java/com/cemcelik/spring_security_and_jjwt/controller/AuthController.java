@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.cemcelik.spring_security_and_jjwt.dto.AuthResponse;
 import com.cemcelik.spring_security_and_jjwt.dto.LoginRequest;
 import com.cemcelik.spring_security_and_jjwt.dto.RegisterRequest;
-import com.cemcelik.spring_security_and_jjwt.service.impl.AuthService;
+import com.cemcelik.spring_security_and_jjwt.service.AuthService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

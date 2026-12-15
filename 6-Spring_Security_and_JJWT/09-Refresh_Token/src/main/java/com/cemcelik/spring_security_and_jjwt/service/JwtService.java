@@ -95,7 +95,13 @@ public class JwtService {
   }
 
   public List<String> extractRoles(String token) {
-    return extractClaim(token, claims -> claims.get("roles", List.class));
+    return extractClaim(token, claims -> {
+      List<?> roles = claims.get("roles", List.class);
+
+      return roles.stream()
+          .map(Object::toString)
+          .toList();
+    });
   }
 
   public String extractRefreshUsername(String token) {

@@ -1,4 +1,4 @@
-package com.cemcelik.spring_security_and_jjwt.service.impl;
+package com.cemcelik.spring_security_and_jjwt.service;
 
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

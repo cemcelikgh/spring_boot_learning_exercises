@@ -1,6 +1,7 @@
 package com.cemcelik.spring_security_and_jjwt.filter;
 
 import java.io.IOException;
+import java.time.Instant;
 
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -11,6 +12,7 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+import com.cemcelik.spring_security_and_jjwt.exception.ApiErrorResponse;
 import com.cemcelik.spring_security_and_jjwt.service.JwtService;
 
 import io.jsonwebtoken.JwtException;
@@ -19,12 +21,14 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import tools.jackson.databind.ObjectMapper;
 
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
   private final JwtService jwtService;
   private final UserDetailsService userDetailsService;
+  private final ObjectMapper objectMapper;
 
   @Override
   protected void doFilterInternal(
@@ -64,9 +68,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             .setAuthentication(authentication);
       }
     } catch (JwtException | IllegalArgumentException | UsernameNotFoundException e) {
-      response.sendError(
+      response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+      response.setContentType("application/json");
+      response.setCharacterEncoding("UTF-8");
+      ApiErrorResponse error = new ApiErrorResponse(
           HttpServletResponse.SC_UNAUTHORIZED,
-          "Geçersiz veya süresi dolmuş JWT.");
+          "Geçersiz veya süresi dolmuş JWT.",
+          Instant.now(),
+          request.getRequestURI());
+      objectMapper.writeValue(response.getOutputStream(), error);
       return;
     }
     filterChain.doFilter(request, response);
