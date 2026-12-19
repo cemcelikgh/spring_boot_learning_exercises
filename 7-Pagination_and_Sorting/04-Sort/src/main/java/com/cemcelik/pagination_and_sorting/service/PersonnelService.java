@@ -6,5 +6,9 @@ import com.cemcelik.pagination_and_sorting.dto.PersonnelResponse;
 
 public interface PersonnelService {
 
-  Page<PersonnelResponse> getAllPersonnels(int page, int size);
+  Page<PersonnelResponse> getAllPersonnels(
+      int page,
+      int size,
+      String sortBy,
+      String sortDirection);
 }
