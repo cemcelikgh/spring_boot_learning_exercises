@@ -7,8 +7,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.cemcelik.pagination_and_sorting.dto.DepartmentResponse;
-import com.cemcelik.pagination_and_sorting.dto.PersonnelResponse;
+import com.cemcelik.pagination_and_sorting.dto.response.DepartmentResponse;
+import com.cemcelik.pagination_and_sorting.dto.response.PersonnelResponse;
 import com.cemcelik.pagination_and_sorting.entity.Department;
 import com.cemcelik.pagination_and_sorting.entity.Personnel;
 import com.cemcelik.pagination_and_sorting.repository.PersonnelRepository;

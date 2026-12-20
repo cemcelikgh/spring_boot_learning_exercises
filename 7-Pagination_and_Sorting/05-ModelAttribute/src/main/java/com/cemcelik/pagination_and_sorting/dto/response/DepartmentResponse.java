@@ -1,4 +1,4 @@
-package com.cemcelik.pagination_and_sorting.dto;
+package com.cemcelik.pagination_and_sorting.dto.response;
 
 public record DepartmentResponse(
     Long id,
