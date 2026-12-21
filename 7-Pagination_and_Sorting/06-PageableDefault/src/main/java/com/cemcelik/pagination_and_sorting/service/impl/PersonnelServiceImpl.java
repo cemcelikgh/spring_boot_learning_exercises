@@ -1,9 +1,7 @@
 package com.cemcelik.pagination_and_sorting.service.impl;
 
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,9 +21,7 @@ public class PersonnelServiceImpl implements PersonnelService {
 
   @Override
   @Transactional(readOnly = true)
-  public Page<PersonnelResponse> getAllPersonnels(int page, int size, String sortBy, String sortDirection) {
-    Sort.Direction direction = Sort.Direction.fromString(sortDirection);
-    Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortBy));
+  public Page<PersonnelResponse> getAllPersonnels(Pageable pageable) {
     Page<Personnel> personnels = personnelRepository.findAll(pageable);
     return personnels.map(this::convertToDTO);
   }
