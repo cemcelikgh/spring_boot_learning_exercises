@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.cemcelik.pagination_and_sorting.dto.response.DepartmentResponse;
+import com.cemcelik.pagination_and_sorting.dto.response.PageResponse;
 import com.cemcelik.pagination_and_sorting.dto.response.PersonnelResponse;
 import com.cemcelik.pagination_and_sorting.entity.Department;
 import com.cemcelik.pagination_and_sorting.entity.Personnel;
@@ -21,9 +22,17 @@ public class PersonnelServiceImpl implements PersonnelService {
 
   @Override
   @Transactional(readOnly = true)
-  public Page<PersonnelResponse> getAllPersonnels(Pageable pageable) {
+  public PageResponse<PersonnelResponse> getAllPersonnels(Pageable pageable) {
     Page<Personnel> personnels = personnelRepository.findAll(pageable);
-    return personnels.map(this::convertToDTO);
+    Page<PersonnelResponse> responsePage = personnels.map(this::convertToDTO);
+    return new PageResponse<>(
+        responsePage.getContent(),
+        responsePage.getNumber(),
+        responsePage.getSize(),
+        responsePage.getTotalPages(),
+        responsePage.getTotalElements(),
+        responsePage.isFirst(),
+        responsePage.isLast());
   }
 
   private PersonnelResponse convertToDTO(Personnel personnel) {
